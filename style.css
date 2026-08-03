@@ -1,0 +1,286 @@
+/* ==========================================================================
+   1. COMPONENT PANEL ROUTING LOGIC (PAGE SWITCHER)
+   ========================================================================== */
+
+/* By default, completely remove all content panels from the active viewport layout */
+.content-panel {
+    display: none !important;
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Show the Home panel ONLY on initial page load (when no hash URL parameter exists) */
+.active-default {
+    display: grid !important;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* When a specific section ID matches the browser's URL target hash, make it visible */
+.content-panel:target {
+    display: block !important;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Explicit override layout setting for the home panel grid configuration when targeted */
+#home:target {
+    display: grid !important;
+}
+
+/* Complete Page Switcher: If ANY other sub-panel is active, hide the home panel completely */
+:has(.content-panel:not(.active-default):target) .active-default {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   2. OPTION 1: CUSTOM FULL-PAGE BACKGROUND PICTURE INTERFACES
+   ========================================================================== */
+
+/* When Home page is active (or when no hash target is set on initial load) */
+body:has(#home:target), 
+body:not(:has(.content-panel:target)) {
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.88), rgba(11, 15, 25, 0.94)), 
+                      url('profile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* When About page is active */
+body:has(#about:target) {
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.95)), 
+                      url('profile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* When Credentials page is active */
+body:has(#credentials:target) {
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.95)), 
+                      url('profile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* When Experience page is active */
+body:has(#experience:target) {
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.95)), 
+                      url('profile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* When Projects page is active */
+body:has(#projects:target) {
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.95)), 
+                      url('profile.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* When Contact page is active */
+body:has(#contact:target) {
+    background-image: linear-gradient(to bottom, rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.95)), 
+                      url('contact-bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+/* ==========================================================================
+   3. INTERACTIVE EFFECTS & PRESENTATION POLISH
+   ========================================================================== */
+
+/* Dim other navigation tabs slightly when one specific layout section is active */
+:target ~ nav .nav-link {
+    opacity: 0.6;
+}
+
+/* Make sure active navigation link stands out cleanly */
+.nav-link:hover {
+    opacity: 1 !important;
+}
+
+/* Smooth custom styling overrides for the project repository grid scrollbars if content overflows */
+#projects::-webkit-scrollbar {
+    width: 4px;
+}
+#projects::-webkit-scrollbar-track {
+    background: transparent;
+}
+#projects::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+}
+
+
+/* ==========================================================================
+   4. MOBILE RESPONSIVE OVERRIDES
+   ========================================================================== */
+
+/* Ensure content panels take full width on mobile with no side margin issues */
+@media (max-width: 767px) {
+    .content-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    /* Force home grid to single column on mobile */
+    #home.active-default,
+    #home:target {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Remove max-width constraints on the panels container */
+    #home,
+    #about,
+    #credentials,
+    #experience,
+    #projects,
+    #contact {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+
+/* ==========================================================================
+   4b. PROJECT & EXPERIENCE CARD STYLES
+   ========================================================================== */
+
+/* Project card base styling with hover lift + glow effect */
+.project-card {
+    position: relative;
+    padding: 1.25rem;
+    background: rgba(2, 6, 23, 0.35);
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 1rem;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.08), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 12px 32px -8px rgba(99, 102, 241, 0.18);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+/* Tech chip base */
+.tech-chip,
+.tech-chip-emerald {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.375rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.tech-chip {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.tech-chip-emerald {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+
+/* ==========================================================================
+   5. TECH STACK MODAL CUSTOM STYLES
+   ========================================================================== */
+
+/* Ensure modal backdrop covers everything including the fixed nav */
+#techStackModal {
+    z-index: 60;
+}
+
+/* Smooth scroll for modal body */
+#modalContent::-webkit-scrollbar {
+    width: 4px;
+}
+#modalContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+#modalContent::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+}
+
+/* Make tech stack tags subtly interactive */
+#techStackModal .flex-wrap > span {
+    transition: all 0.2s ease;
+}
+#techStackModal .flex-wrap > span:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================================================
+   6. MOBILE DRAWER CUSTOM FIXES
+   ========================================================================== */
+
+/* Ensure the drawer panel sits above main content */
+#mobileDrawer {
+    z-index: 40;
+}
+
+/* Smooth link hover transitions in drawer */
+.mobile-nav-link {
+    transition: all 0.2s ease;
+}
+
+
+/* ==========================================================================
+   7. NAVIGATION ACTIVE STATE IMPROVEMENTS
+   ========================================================================== */
+
+/* Reduce dimming effect on nav when a panel is targeted */
+:target ~ nav .nav-link {
+    opacity: 0.6;
+}
+
+/* Keep the active/hovered link fully visible */
+.nav-link:hover {
+    opacity: 1 !important;
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asvika | Portfolio Engine</title>
+    <!-- Tailwind Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Style Sheet Interface -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0b0f19] text-slate-300 font-sans antialiased overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- ================================================================
+         NAVIGATION SYSTEM LAYER
+    ================================================================ -->
+    <nav class="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-[#0b0f19]/80 border-b border-slate-800/80 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-xl font-black tracking-wider text-white bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">ASVIKA</a>
+            
+            <!-- Desktop Navigation links (hidden on mobile) -->
+            <div class="hidden md:flex gap-5 sm:gap-6 text-sm font-medium items-center">
+                <a href="#home" class="nav-link hover:text-white transition text-slate-400">Home</a>
+                <a href="#about" class="nav-link hover:text-indigo-400 transition text-slate-400">About</a>
+                <a href="#credentials" class="nav-link hover:text-purple-400 transition text-slate-400">Credentials</a>
+                <a href="#experience" class="nav-link hover:text-fuchsia-400 transition text-slate-400">Experience</a>
+                <a href="#projects" class="nav-link hover:text-pink-400 transition text-slate-400">Projects</a>
+                <a href="#contact" class="nav-link hover:text-emerald-400 transition text-slate-400">Contact</a>
+                <button id="techStackBtnDesktop" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-400 px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-500/30 transition">💻 Tech Stack</button>
+            </div>
+
+            <!-- Mobile hamburger + mini tech stack icon -->
+            <div class="md:hidden flex items-center gap-3">
+                <button id="techStackBtnMobile" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-400 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-indigo-500/30 transition">💻</button>
+                <button id="hamburgerBtn" class="text-slate-300 hover:text-white transition text-2xl leading-none p-1" aria-label="Toggle menu">
+                    <span id="hamburgerIcon">☰</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================================================================
+         MOBILE DRAWER
+    ================================================================ -->
+    <div id="mobileDrawer" class="fixed top-0 left-0 w-full h-screen z-40 pointer-events-none transition-all duration-300">
+        <!-- Backdrop -->
+        <div id="drawerBackdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <!-- Drawer panel -->
+        <div id="drawerPanel" class="absolute top-16 left-0 w-full bg-[#0b0f19]/95 border-b border-slate-800/80 backdrop-blur-xl px-6 py-6 -translate-y-full transition-transform duration-300 ease-in-out shadow-2xl">
+            <div class="flex flex-col gap-3 text-sm font-medium">
+                <a href="#home" class="mobile-nav-link hover:text-white transition text-slate-400 py-2.5 px-3 rounded-lg hover:bg-slate-800/40" onclick="closeDrawer()">Home</a>
+                <a href="#about" class="mobile-nav-link hover:text-indigo-400 transition text-slate-400 py-2.5 px-3 rounded-lg hover:bg-slate-800/40" onclick="closeDrawer()">About</a>
+<a href="#credentials" class="mobile-nav-link hover:text-purple-400 transition text-slate-400 py-2.5 px-3 rounded-lg hover:bg-slate-800/40" onclick="closeDrawer()">Credentials</a>
+                <a href="#experience" class="mobile-nav-link hover:text-fuchsia-400 transition text-slate-400 py-2.5 px-3 rounded-lg hover:bg-slate-800/40" onclick="closeDrawer()">Experience</a>
+                <a href="#projects" class="mobile-nav-link hover:text-pink-400 transition text-slate-400 py-2.5 px-3 rounded-lg hover:bg-slate-800/40" onclick="closeDrawer()">Projects</a>
+                <a href="#contact" class="mobile-nav-link hover:text-emerald-400 transition text-slate-400 py-2.5 px-3 rounded-lg hover:bg-slate-800/40" onclick="closeDrawer()">Contact</a>
+                <button id="techStackBtnDrawer" class="bg-indigo-600/20 hover:bg-indigo-600/40 text-indigo-400 px-3 py-2.5 rounded-lg text-sm font-semibold border border-indigo-500/30 transition text-left mt-2">💻 Tech Stack</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         TECH STACK MODAL
+    ================================================================ -->
+    <div id="techStackModal" class="fixed inset-0 z-[60] flex items-center justify-center pointer-events-none opacity-0 transition-all duration-300">
+        <!-- Modal Backdrop -->
+        <div id="modalBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-md"></div>
+        <!-- Modal Content -->
+        <div id="modalContent" class="relative bg-[#0f1525] border border-slate-700/60 rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[85vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-5 border-b border-slate-700/40 sticky top-0 bg-[#0f1525] z-10 rounded-t-2xl">
+                <h2 class="text-lg font-black text-white tracking-tight">💻 Tech Stack</h2>
+                <button id="modalCloseBtn" class="text-slate-400 hover:text-white transition text-xl leading-none w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-800/60">&times;</button>
+            </div>
+            <!-- Modal Body -->
+            <div class="p-5 space-y-5">
+                <!-- Languages -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-3">Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🐍 Python</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">☕ Java</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🟨 JavaScript</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🟧 HTML5</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🔷 CSS3</span>
+                    </div>
+                </div>
+                <!-- Frontend -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-3">Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">⚛️ React</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🎨 Tailwind CSS</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">⚡ Vite</span>
+                    </div>
+                </div>
+                <!-- Backend -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-pink-400 mb-3">Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">💚 Node.js</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🚂 Express</span>
+                    </div>
+                </div>
+                <!-- Database -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-3">Database</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🍃 MongoDB</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🐬 MySQL</span>
+                    </div>
+                </div>
+                <!-- AI / ML -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">AI / ML</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🧠 TensorFlow</span>
+                        <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-slate-200">🔥 PyTorch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         CORE INTERACTION FRAMEWORK
+    ================================================================ -->
+    <main class="min-h-screen pt-20 flex items-center justify-center px-4 relative">
+        <div class="max-w-5xl w-full relative z-20 my-auto min-h-[500px] flex items-center justify-center">
+
+            <!-- PAGE 1: HOME PANEL (Shows by default or when #home is targeted) -->
+            <section id="home" class="content-panel active-default w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Details Box -->
+                <div class="lg:col-span-7 space-y-6 text-left order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full text-[10px] font-bold text-indigo-400 uppercase tracking-widest">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span> Security Engineering
+                    </div>
+                    <h1 class="text-4xl lg:text-5xl font-black text-white tracking-tight leading-none">
+                        Hi, I'm <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Asvika</span> 👋
+                    </h1>
+                    <p class="text-base lg:text-lg text-slate-300 font-medium leading-relaxed">
+                        B.Tech Student in <strong class="text-white font-semibold">Artificial Intelligence & Data Science</strong> (2024–2028).
+                    </p>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xl">
+                        I specialize in building secure machine learning interfaces, deep data pipeline models, and defensive computer vision modules. Explore the application layers to inspect core engineering project code layouts.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="#projects" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl font-semibold text-sm tracking-wide shadow-lg shadow-indigo-600/20 transition">Explore Projects</a>
+                        <a href="#contact" class="bg-slate-800 hover:bg-slate-700 text-white px-5 py-2.5 rounded-xl font-semibold text-sm tracking-wide border border-slate-700/60 transition">Get In Touch</a>
+                        <a href="https://www.linkedin.com/in/asvika-suresh-483383315" target="_blank" rel="noopener noreferrer" class="bg-[#0A66C2]/20 hover:bg-[#0A66C2]/40 text-[#0A66C2] px-4 py-2.5 rounded-xl font-semibold text-sm tracking-wide border border-[#0A66C2]/30 transition inline-flex items-center gap-1.5">💼 LinkedIn</a>
+                        <a href="https://leetcode.com/u/Asvikasuresh/" target="_blank" rel="noopener noreferrer" class="bg-[#FFA116]/20 hover:bg-[#FFA116]/40 text-[#FFA116] px-4 py-2.5 rounded-xl font-semibold text-sm tracking-wide border border-[#FFA116]/30 transition inline-flex items-center gap-1.5">🏆 LeetCode</a>
+                    </div>
+                </div>
+
+                <!-- Right Photo Box -->
+                <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+                    <div class="relative w-full max-w-sm overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/40 p-6 backdrop-blur-md shadow-2xl flex flex-col items-center">
+                        <div class="w-48 h-48 rounded-2xl bg-slate-950 border border-slate-800 p-2 flex items-center justify-center overflow-hidden shadow-inner mb-4">
+                            <img src="profile.png" alt="Asvika Photo" class="max-w-full max-h-full object-contain rounded-lg" />
+                        </div>
+                        <p class="text-xs text-indigo-400 font-mono tracking-wider">REG ID // 24uad201</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 2: ABOUT PANEL -->
+            <section id="about" class="content-panel w-full max-w-3xl bg-slate-900/50 backdrop-blur-lg border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><span>👤</span> Core Domain Profile</h2>
+                    <a href="#home" class="text-xs font-mono text-indigo-400 hover:text-white transition">&larr; Back Home</a>
+                </div>
+                <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
+                    <p>
+                        I focus on cross-functional computer vision integrations, robust algorithmic flows, and clean data parsing structures.
+                    </p>
+                    <p>
+                        My academic work revolves around deep learning optimizations, structured database layout normalization designs, and evaluating application framework vulnerabilities.
+                    </p>
+                </div>
+                <div class="border-t border-slate-800/80 pt-4 mt-8 text-xs font-mono text-slate-500">
+                    Environment // Architecture Level Focus
+                </div>
+            </section>
+
+            <!-- PAGE 3: CREDENTIALS PANEL -->
+            <section id="credentials" class="content-panel w-full max-w-3xl bg-slate-900/50 backdrop-blur-lg border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><span>📜</span> Credentials & Matrix</h2>
+                    <a href="#home" class="text-xs font-mono text-indigo-400 hover:text-white transition">&larr; Back Home</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-950/40 border border-slate-800/60 rounded-xl">
+                        <h4 class="text-sm font-bold text-slate-200">Full-Stack Web Engineering Certificate</h4>
+                        <p class="text-xs text-slate-400 mt-1">Acquired detailed functional knowledge regarding relational database models, server interfaces, and structural logic layers.</p>
+                    </div>
+                    <div class="p-4 bg-slate-950/40 border border-slate-800/60 rounded-xl">
+                        <h4 class="text-sm font-bold text-slate-200">Digital Marketing & Optimization Frameworks</h4>
+                        <p class="text-xs text-slate-400 mt-1">Integrating metric deployment strategies with modular production layouts.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 border-t border-slate-800/80 pt-4 mt-6 text-center">
+                    <div><p class="text-[10px] font-mono uppercase text-slate-500">10th Metric</p><p class="text-sm font-bold text-purple-400">88.6%</p></div>
+                    <div><p class="text-[10px] font-mono uppercase text-slate-500">12th Metric</p><p class="text-sm font-bold text-pink-400">87.3%</p></div>
+                </div>
+            </section>
+
+<!-- PAGE 4: EXPERIENCE PANEL -->
+            <section id="experience" class="content-panel w-full max-w-3xl bg-slate-900/50 backdrop-blur-lg border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><span>💼</span> Experience</h2>
+                    <a href="#home" class="text-xs font-mono text-indigo-400 hover:text-white transition">&larr; Back Home</a>
+                </div>
+                <div class="relative p-6 bg-gradient-to-br from-fuchsia-500/10 via-purple-500/10 to-slate-900/40 border border-fuchsia-500/30 rounded-2xl overflow-hidden">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-fuchsia-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-14 h-14 shrink-0 rounded-2xl bg-fuchsia-500/20 border border-fuchsia-500/30 flex items-center justify-center text-2xl">🏢</div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="text-lg font-bold text-white">SpiritDigiX</h3>
+                                <span class="text-[10px] font-mono uppercase tracking-wider text-fuchsia-400 bg-fuchsia-500/10 border border-fuchsia-500/30 px-2.5 py-1 rounded-full">Internship</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1 font-mono">📍 Chennai, India</p>
+                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+                                I completed a hands-on internship at <strong class="text-white font-semibold">SpiritDigiX</strong> in Chennai, where I gained practical industry exposure working on real-world technology projects. This experience strengthened my engineering fundamentals and applied problem-solving skills.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-fuchsia-300">🎯 Industry Training</span>
+                                <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-purple-300">🛠️ Hands-on Projects</span>
+                                <span class="px-3 py-1.5 bg-slate-800/60 border border-slate-700/40 rounded-lg text-xs font-semibold text-indigo-300">💡 Real-world Exposure</span>
+                            </div>
+                            <a href="certificates/spiritdigix-certificate.jpeg" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-5 bg-fuchsia-600 hover:bg-fuchsia-500 text-white px-4 py-2 rounded-lg text-xs font-semibold transition shadow-lg shadow-fuchsia-600/20">
+                                📄 View Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: PROJECTS PANEL -->
+            <section id="projects" class="content-panel w-full max-w-4xl bg-slate-900/50 backdrop-blur-lg border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-2xl font-black text-white tracking-tight flex items-center gap-2"><span>📂</span> Technical Repositories</h2>
+                        <p class="text-xs text-slate-500 mt-1">A collection of my engineering projects and open-source work.</p>
+                    </div>
+                    <a href="#home" class="text-xs font-mono text-indigo-400 hover:text-white transition">&larr; Back Home</a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="project-card group">
+                        <div class="flex items-center justify-between">
+                            <span class="tech-chip">🐍 Python</span>
+                            <span class="text-[10px] font-mono text-slate-500">Computer Vision</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base mt-3 group-hover:text-indigo-400 transition">Facial Recognition</h4>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Live video processing system managing region bounds and log entity components for real-time facial detection.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/60">
+                            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                                <span>📚 OpenCV</span>
+                                <span>·</span>
+                                <span>NumPy</span>
+                            </div>
+                            <a href="https://github.com/Asvika2006/face_recognisation.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition">View Repo <span>↗</span></a>
+                        </div>
+                    </div>
+
+                    <div class="project-card group">
+                        <div class="flex items-center justify-between">
+                            <span class="tech-chip">🎯 YOLOv8</span>
+                            <span class="text-[10px] font-mono text-slate-500">Object Detection</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base mt-3 group-hover:text-purple-400 transition">Helmet Tracker</h4>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Long-distance computer vision identification system using YOLOv8 for robust helmet detection and tracking.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/60">
+                            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                                <span>📚 YOLOv8</span>
+                                <span>·</span>
+                                <span>Python</span>
+                            </div>
+                            <a href="https://github.com/Asvika2006/project.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 hover:text-purple-300 transition">View Repo <span>↗</span></a>
+                        </div>
+                    </div>
+
+                    <div class="project-card group">
+                        <div class="flex items-center justify-between">
+                            <span class="tech-chip">📊 Pandas</span>
+                            <span class="text-[10px] font-mono text-slate-500">Data Engineering</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base mt-3 group-hover:text-pink-400 transition">Data Extractor</h4>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Cleanses unformatted system logs and transforms them into highly normalized, structured data rows.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/60">
+                            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                                <span>📚 Pandas</span>
+                                <span>·</span>
+                                <span>NumPy</span>
+                            </div>
+                            <a href="https://github.com/Asvika2006/Extracting_data.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-400 hover:text-pink-300 transition">View Repo <span>↗</span></a>
+                        </div>
+                    </div>
+
+                    <div class="project-card group">
+                        <div class="flex items-center justify-between">
+                            <span class="tech-chip-emerald">🛡️ Extension</span>
+                            <span class="text-[10px] font-mono text-slate-500">Cybersecurity</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base mt-3 group-hover:text-emerald-400 transition">RiskView360</h4>
+                        <p class="text-xs text-slate-400 mt-2 leading-relaxed">Pwndora browser extension delivering real-time risk assessment and automated vulnerability scanning for safer browsing.</p>
+                        <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-800/60">
+                            <div class="flex items-center gap-2 text-[11px] text-slate-500">
+                                <span>📚 JavaScript</span>
+                                <span>·</span>
+                                <span>Security</span>
+                            </div>
+                            <a href="https://github.com/Asvika2006/riskview360-pwndora-extension.git" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition">View Repo <span>↗</span></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: CONTACT PANEL (With phone number added) -->
+            <section id="contact" class="content-panel w-full max-w-md bg-slate-900/50 backdrop-blur-lg border border-slate-800 p-8 rounded-3xl shadow-2xl text-center">
+                <div class="flex justify-between items-center mb-6 text-left">
+                    <h2 class="text-xl font-bold text-white tracking-tight flex items-center gap-2"><span>📬</span> Communication</h2>
+                    <a href="#home" class="text-xs font-mono text-indigo-400 hover:text-white transition">&larr; Home</a>
+                </div>
+                
+                <p class="text-sm text-slate-400 mb-6 text-left">Open for structural collaborations or project discussions.</p>
+                
+                <div class="space-y-3">
+                    <!-- Secure Voice Link -->
+                    <a href="tel:9003889949" class="flex items-center justify-between p-3.5 bg-slate-950/50 border border-slate-800 hover:border-indigo-500/30 rounded-xl transition group">
+                        <span class="text-xs text-slate-400 group-hover:text-white transition">📞 Direct Voice</span>
+                        <span class="text-xs font-mono font-bold text-indigo-400">9003889949</span>
+                    </a>
+                    <!-- Email Enclaves -->
+                    <a href="mailto:asvika2momlatha@gmail.com" class="flex items-center justify-between p-3.5 bg-slate-950/50 border border-slate-800 hover:border-purple-500/30 rounded-xl transition group">
+                        <span class="text-xs text-slate-400 group-hover:text-white transition">📧 Personal Mail</span>
+                        <span class="text-xs font-mono text-purple-400">asvika2momlatha@gmail.com</span>
+                    </a>
+                    <a href="mailto:24uad115asvika2momlatha@gmail.com" class="flex items-center justify-between p-3.5 bg-slate-950/50 border border-slate-800 hover:border-emerald-500/30 rounded-xl transition group">
+                        <span class="text-xs text-slate-400 group-hover:text-white transition">🎓 Academic Mail</span>
+                        <span class="text-xs font-mono text-emerald-400">24uad115...</span>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+        
+        <!-- Ambient Decorative Elements -->
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/5 rounded-full blur-3xl pointer-events-none z-10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/5 rounded-full blur-3xl pointer-events-none z-10"></div>
+    </main>
+
+    <!-- ================================================================
+         JAVASCRIPT ENGINE
+    ================================================================ -->
+    <script>
+        // --- DOM References ---
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const hamburgerIcon = document.getElementById('hamburgerIcon');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const drawerBackdrop = document.getElementById('drawerBackdrop');
+        const drawerPanel = document.getElementById('drawerPanel');
+
+        const techStackModal = document.getElementById('techStackModal');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalContent = document.getElementById('modalContent');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const techStackTriggers = [
+            document.getElementById('techStackBtnDesktop'),
+            document.getElementById('techStackBtnMobile'),
+            document.getElementById('techStackBtnDrawer')
+        ];
+
+        let isDrawerOpen = false;
+        let isModalOpen = false;
+
+        // --- Mobile Drawer Toggle ---
+        function openDrawer() {
+            isDrawerOpen = true;
+            mobileDrawer.classList.remove('pointer-events-none');
+            drawerBackdrop.classList.remove('opacity-0');
+            drawerBackdrop.classList.add('opacity-100');
+            drawerPanel.classList.remove('-translate-y-full');
+            drawerPanel.classList.add('translate-y-0');
+            hamburgerIcon.textContent = '✕';
+        }
+
+        function closeDrawer() {
+            isDrawerOpen = false;
+            drawerBackdrop.classList.remove('opacity-100');
+            drawerBackdrop.classList.add('opacity-0');
+            drawerPanel.classList.remove('translate-y-0');
+            drawerPanel.classList.add('-translate-y-full');
+            hamburgerIcon.textContent = '☰';
+            setTimeout(() => {
+                if (!isDrawerOpen) {
+                    mobileDrawer.classList.add('pointer-events-none');
+                }
+            }, 300);
+        }
+
+        hamburgerBtn.addEventListener('click', () => {
+            if (isDrawerOpen) {
+                closeDrawer();
+            } else {
+                openDrawer();
+            }
+        });
+
+        drawerBackdrop.addEventListener('click', closeDrawer);
+
+        // --- Tech Stack Modal ---
+        function openModal() {
+            isModalOpen = true;
+            techStackModal.classList.remove('pointer-events-none', 'opacity-0');
+            techStackModal.classList.add('pointer-events-auto', 'opacity-100');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+            document.body.style.overflow = 'hidden';
+            if (isDrawerOpen) closeDrawer();
+        }
+
+        function closeModal() {
+            isModalOpen = false;
+            techStackModal.classList.remove('pointer-events-auto', 'opacity-100');
+            techStackModal.classList.add('pointer-events-none', 'opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.style.overflow = '';
+        }
+
+        // Open modal from any trigger
+        techStackTriggers.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', openModal);
+            }
+        });
+
+        // Close with X button
+        modalCloseBtn.addEventListener('click', closeModal);
+
+        // Close on backdrop click (click outside modal content)
+        modalBackdrop.addEventListener('click', closeModal);
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isModalOpen) {
+                closeModal();
+            }
+            if (e.key === 'Escape' && isDrawerOpen) {
+                closeDrawer();
+            }
+        });
+
+        // Close drawer on window resize above md breakpoint
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768 && isDrawerOpen) {
+                closeDrawer();
+            }
+        });
+    </script>
+</body>
+</html>
+
